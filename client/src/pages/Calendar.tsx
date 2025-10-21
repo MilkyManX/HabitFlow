@@ -87,13 +87,13 @@ export default function Calendar() {
   };
 
   return (
-    <div className="min-h-screen bg-background p-4 pb-20">
-      <div className="max-w-4xl mx-auto space-y-6">
+    <div className="min-h-screen bg-background p-3 sm:p-4 pb-24">
+      <div className="max-w-4xl mx-auto space-y-4 sm:space-y-6">
         <div>
-          <h1 className="text-3xl font-bold mb-2" data-testid="text-calendar-title">
+          <h1 className="text-2xl sm:text-3xl font-bold mb-1 sm:mb-2" data-testid="text-calendar-title">
             Календарь
           </h1>
-          <p className="text-muted-foreground" data-testid="text-calendar-subtitle">
+          <p className="text-sm text-muted-foreground" data-testid="text-calendar-subtitle">
             Просмотр и отметка выполнения по дням
           </p>
         </div>

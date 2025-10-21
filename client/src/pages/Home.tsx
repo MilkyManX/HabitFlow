@@ -157,16 +157,16 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background pb-24">
       <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm border-b">
-        <div className="container mx-auto px-4 py-4">
+        <div className="container mx-auto px-4 py-3 sm:py-4">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-bold" data-testid="text-app-title">
+              <h1 className="text-xl sm:text-2xl font-bold" data-testid="text-app-title">
                 Трекер привычек
               </h1>
               {activeHabits.length > 0 && (
-                <p className="text-sm text-muted-foreground">
+                <p className="text-xs sm:text-sm text-muted-foreground">
                   {activeHabits.length} активных привычек
                 </p>
               )}
@@ -183,7 +183,7 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="container mx-auto px-4 py-8">
+      <main className="container mx-auto px-4 py-6 sm:py-8">
         {activeHabits.length === 0 ? (
           <EmptyState onCreateHabit={() => setIsCreateDialogOpen(true)} />
         ) : (
@@ -210,11 +210,11 @@ export default function Home() {
 
       <Button
         size="lg"
-        className="fixed bottom-6 right-6 h-14 w-14 rounded-full shadow-lg"
+        className="fixed bottom-20 right-4 sm:right-6 h-12 w-12 sm:h-14 sm:w-14 rounded-full shadow-lg z-40"
         onClick={() => setIsCreateDialogOpen(true)}
         data-testid="button-fab-create"
       >
-        <Plus className="h-6 w-6" />
+        <Plus className="h-5 w-5 sm:h-6 sm:w-6" />
       </Button>
 
       <HabitDialog

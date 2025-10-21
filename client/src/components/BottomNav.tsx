@@ -12,8 +12,9 @@ export function BottomNav() {
 
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 bg-card border-t border-border z-50"
+      className="fixed bottom-0 left-0 right-0 bg-card/95 backdrop-blur-sm border-t border-border z-50 safe-area-bottom"
       data-testid="bottom-nav"
+      style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
       <div className="flex items-center justify-around max-w-lg mx-auto">
         {navItems.map(item => {
@@ -25,13 +26,13 @@ export function BottomNav() {
               key={item.path}
               onClick={() => setLocation(item.path)}
               className={`
-                flex flex-col items-center gap-1 px-6 py-3 transition-colors hover-elevate
+                flex flex-col items-center gap-0.5 px-4 py-2 transition-colors hover-elevate flex-1 max-w-[120px]
                 ${isActive ? 'text-primary' : 'text-muted-foreground'}
               `}
               data-testid={item.testId}
             >
-              <Icon className={`w-6 h-6 ${isActive ? 'fill-primary' : ''}`} />
-              <span className="text-xs font-medium">{item.label}</span>
+              <Icon className={`w-5 h-5 sm:w-6 sm:h-6 ${isActive ? 'fill-primary' : ''}`} />
+              <span className="text-[10px] sm:text-xs font-medium mt-0.5">{item.label}</span>
             </button>
           );
         })}

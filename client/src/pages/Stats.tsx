@@ -32,35 +32,37 @@ export default function Stats() {
   const maxActivity = Math.max(...stats.weekdayActivity.map(d => d.count), 1);
 
   return (
-    <div className="min-h-screen bg-background p-4 pb-20">
-      <div className="max-w-4xl mx-auto space-y-6">
-        <div className="flex items-center justify-between">
+    <div className="min-h-screen bg-background p-3 sm:p-4 pb-24">
+      <div className="max-w-4xl mx-auto space-y-4 sm:space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h1 className="text-3xl font-bold mb-2" data-testid="text-stats-title">
+            <h1 className="text-2xl sm:text-3xl font-bold mb-1 sm:mb-2" data-testid="text-stats-title">
               Статистика
             </h1>
-            <p className="text-muted-foreground" data-testid="text-stats-subtitle">
+            <p className="text-sm text-muted-foreground" data-testid="text-stats-subtitle">
               Ваши достижения и прогресс
             </p>
           </div>
           <div className="flex gap-2">
             <Button
               variant="outline"
+              size="sm"
               onClick={() => exportToCSV(habits)}
               disabled={habits.length === 0}
               data-testid="button-export-csv"
             >
-              <FileDown className="w-4 h-4 mr-2" />
-              CSV
+              <FileDown className="w-4 h-4 sm:mr-2" />
+              <span className="hidden sm:inline">CSV</span>
             </Button>
             <Button
               variant="outline"
+              size="sm"
               onClick={() => generateMonthlyReport(habits)}
               disabled={habits.length === 0}
               data-testid="button-export-pdf"
             >
-              <FileText className="w-4 h-4 mr-2" />
-              PDF
+              <FileText className="w-4 h-4 sm:mr-2" />
+              <span className="hidden sm:inline">PDF</span>
             </Button>
           </div>
         </div>
