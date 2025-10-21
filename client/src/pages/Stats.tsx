@@ -1,10 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
 import type { HabitWithProgress } from '@shared/schema';
 import { calculateOverallStats, getAchievements } from '@/lib/overall-stats-utils';
+import { exportToCSV, generateMonthlyReport } from '@/lib/export-utils';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
-import { BarChart3, Award, TrendingUp, Target } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { BarChart3, Award, TrendingUp, FileDown, FileText } from 'lucide-react';
 import { CATEGORY_COLORS } from '@/lib/emoji-data';
 
 export default function Stats() {
@@ -32,13 +34,35 @@ export default function Stats() {
   return (
     <div className="min-h-screen bg-background p-4 pb-20">
       <div className="max-w-4xl mx-auto space-y-6">
-        <div>
-          <h1 className="text-3xl font-bold mb-2" data-testid="text-stats-title">
-            Статистика
-          </h1>
-          <p className="text-muted-foreground" data-testid="text-stats-subtitle">
-            Ваши достижения и прогресс
-          </p>
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-3xl font-bold mb-2" data-testid="text-stats-title">
+              Статистика
+            </h1>
+            <p className="text-muted-foreground" data-testid="text-stats-subtitle">
+              Ваши достижения и прогресс
+            </p>
+          </div>
+          <div className="flex gap-2">
+            <Button
+              variant="outline"
+              onClick={() => exportToCSV(habits)}
+              disabled={habits.length === 0}
+              data-testid="button-export-csv"
+            >
+              <FileDown className="w-4 h-4 mr-2" />
+              CSV
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => generateMonthlyReport(habits)}
+              disabled={habits.length === 0}
+              data-testid="button-export-pdf"
+            >
+              <FileText className="w-4 h-4 mr-2" />
+              PDF
+            </Button>
+          </div>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
