@@ -99,23 +99,25 @@ export default function Calendar() {
         </div>
 
         <Card data-testid="card-calendar">
-          <CardHeader>
-            <div className="flex items-center justify-between">
-              <CardTitle className="flex items-center gap-2">
-                <CalendarIcon className="w-5 h-5" />
+          <CardHeader className="p-3 sm:p-6">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+                <CalendarIcon className="w-4 h-4 sm:w-5 sm:h-5" />
                 {format(currentMonth, 'LLLL yyyy', { locale: ru })}
               </CardTitle>
-              <div className="flex gap-2">
+              <div className="flex gap-1 sm:gap-2">
                 <Button
                   variant="outline"
-                  size="icon"
+                  size="sm"
                   onClick={() => setCurrentMonth(subMonths(currentMonth, 1))}
                   data-testid="button-prev-month"
+                  className="px-2 sm:px-3"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </Button>
                 <Button
                   variant="outline"
+                  size="sm"
                   onClick={() => {
                     setCurrentMonth(new Date());
                     setSelectedDate(new Date());
@@ -126,21 +128,22 @@ export default function Calendar() {
                 </Button>
                 <Button
                   variant="outline"
-                  size="icon"
+                  size="sm"
                   onClick={() => setCurrentMonth(addMonths(currentMonth, 1))}
                   data-testid="button-next-month"
+                  className="px-2 sm:px-3"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </Button>
               </div>
             </div>
           </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-7 gap-2">
+          <CardContent className="p-3 sm:p-6">
+            <div className="grid grid-cols-7 gap-1 sm:gap-2">
               {['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map(day => (
                 <div
                   key={day}
-                  className="text-center text-sm font-medium text-muted-foreground p-2"
+                  className="text-center text-[10px] sm:text-sm font-medium text-muted-foreground p-1 sm:p-2"
                   data-testid={`header-${day}`}
                 >
                   {day}
@@ -159,7 +162,7 @@ export default function Calendar() {
                     key={index}
                     onClick={() => setSelectedDate(day)}
                     className={`
-                      relative p-2 rounded-md border text-sm transition-colors hover-elevate
+                      relative p-1 sm:p-2 rounded-md border text-xs sm:text-sm transition-colors hover-elevate aspect-square flex flex-col items-center justify-center
                       ${isSelected ? 'bg-primary text-primary-foreground border-primary' : 'border-border'}
                       ${!isCurrentMonth ? 'opacity-40' : ''}
                       ${isToday && !isSelected ? 'border-primary' : ''}
@@ -169,7 +172,7 @@ export default function Calendar() {
                     <div className="font-medium">{format(day, 'd')}</div>
                     {completionCount > 0 && (
                       <div
-                        className={`text-xs mt-1 ${isSelected ? 'text-primary-foreground' : 'text-muted-foreground'}`}
+                        className={`text-[9px] sm:text-xs ${isSelected ? 'text-primary-foreground' : 'text-muted-foreground'}`}
                         data-testid={`count-${format(day, 'yyyy-MM-dd')}`}
                       >
                         {completionCount}/{totalHabits}
@@ -183,9 +186,9 @@ export default function Calendar() {
         </Card>
 
         <Card data-testid="card-habits-for-day">
-          <CardHeader>
-            <div className="flex items-center justify-between">
-              <CardTitle>
+          <CardHeader className="p-3 sm:p-6">
+            <div className="flex items-center justify-between gap-2">
+              <CardTitle className="text-base sm:text-lg truncate">
                 {format(selectedDate, 'd MMMM yyyy', { locale: ru })}
               </CardTitle>
               {habitsForSelectedDate.some(h => !h.isCompleted) && (
@@ -193,48 +196,49 @@ export default function Calendar() {
                   onClick={handleCompleteAll}
                   size="sm"
                   data-testid="button-complete-all"
+                  className="flex-shrink-0"
                 >
                   Отметить все
                 </Button>
               )}
             </div>
           </CardHeader>
-          <CardContent>
+          <CardContent className="p-3 sm:p-6">
             {isLoading ? (
-              <div className="space-y-3">
+              <div className="space-y-2 sm:space-y-3">
                 {[1, 2, 3].map(i => (
-                  <div key={i} className="h-16 bg-card rounded-lg animate-pulse" />
+                  <div key={i} className="h-14 sm:h-16 bg-card rounded-lg animate-pulse" />
                 ))}
               </div>
             ) : habitsForSelectedDate.length === 0 ? (
-              <div className="text-center py-12 text-muted-foreground">
-                <p>Нет активных привычек</p>
+              <div className="text-center py-8 sm:py-12 text-muted-foreground">
+                <p className="text-sm sm:text-base">Нет активных привычек</p>
               </div>
             ) : (
-              <div className="space-y-3">
+              <div className="space-y-2 sm:space-y-3">
                 {habitsForSelectedDate.map(habit => {
                   const categoryColor = CATEGORY_COLORS[habit.category] || CATEGORY_COLORS.health;
                   return (
                     <div
                       key={habit.id}
                       className={`
-                        flex items-center gap-4 p-4 rounded-lg border hover-elevate
+                        flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-lg border hover-elevate
                         ${habit.isCompleted ? 'bg-muted/30' : ''}
                       `}
                       data-testid={`habit-${habit.id}`}
                     >
-                      <div className="text-2xl" data-testid={`emoji-${habit.id}`}>
+                      <div className="text-xl sm:text-2xl flex-shrink-0" data-testid={`emoji-${habit.id}`}>
                         {habit.emoji}
                       </div>
                       <div className="flex-1 min-w-0">
                         <h4
-                          className={`font-medium truncate ${habit.isCompleted ? 'line-through text-muted-foreground' : ''}`}
+                          className={`font-medium text-sm sm:text-base truncate ${habit.isCompleted ? 'line-through text-muted-foreground' : ''}`}
                           data-testid={`title-${habit.id}`}
                         >
                           {habit.title}
                         </h4>
                         {habit.description && (
-                          <p className="text-sm text-muted-foreground truncate" data-testid={`desc-${habit.id}`}>
+                          <p className="text-xs sm:text-sm text-muted-foreground truncate" data-testid={`desc-${habit.id}`}>
                             {habit.description}
                           </p>
                         )}

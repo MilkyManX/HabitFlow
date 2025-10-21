@@ -61,64 +61,64 @@ export function HabitStats({ habit, completions, onUpdateNote }: HabitStatsProps
   };
 
   return (
-    <div className="space-y-6" data-testid="habit-stats-container">
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div className="space-y-4 sm:space-y-6" data-testid="habit-stats-container">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
         <Card data-testid="stat-current-streak">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Текущая серия</CardTitle>
-            <TrendingUp className="h-4 w-4 text-muted-foreground" />
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-1 sm:pb-2">
+            <CardTitle className="text-xs sm:text-sm font-medium">Текущая серия</CardTitle>
+            <TrendingUp className="h-3 w-3 sm:h-4 sm:w-4 text-muted-foreground" />
           </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{stats.currentStreak}</div>
-            <p className="text-xs text-muted-foreground">
+          <CardContent className="pt-1">
+            <div className="text-xl sm:text-2xl font-bold">{stats.currentStreak}</div>
+            <p className="text-[10px] sm:text-xs text-muted-foreground">
               {stats.currentStreak === 1 ? 'день' : stats.currentStreak < 5 ? 'дня' : 'дней'}
             </p>
           </CardContent>
         </Card>
 
         <Card data-testid="stat-best-streak">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Лучшая серия</CardTitle>
-            <Award className="h-4 w-4 text-muted-foreground" />
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-1 sm:pb-2">
+            <CardTitle className="text-xs sm:text-sm font-medium">Лучшая серия</CardTitle>
+            <Award className="h-3 w-3 sm:h-4 sm:w-4 text-muted-foreground" />
           </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{stats.bestStreak}</div>
-            <p className="text-xs text-muted-foreground">за все время</p>
+          <CardContent className="pt-1">
+            <div className="text-xl sm:text-2xl font-bold">{stats.bestStreak}</div>
+            <p className="text-[10px] sm:text-xs text-muted-foreground">за все время</p>
           </CardContent>
         </Card>
 
         <Card data-testid="stat-completion-rate">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">% выполнения</CardTitle>
-            <Target className="h-4 w-4 text-muted-foreground" />
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-1 sm:pb-2">
+            <CardTitle className="text-xs sm:text-sm font-medium">% выполнения</CardTitle>
+            <Target className="h-3 w-3 sm:h-4 sm:w-4 text-muted-foreground" />
           </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{stats.monthCompletionRate}%</div>
-            <p className="text-xs text-muted-foreground">за месяц</p>
+          <CardContent className="pt-1">
+            <div className="text-xl sm:text-2xl font-bold">{stats.monthCompletionRate}%</div>
+            <p className="text-[10px] sm:text-xs text-muted-foreground">за месяц</p>
           </CardContent>
         </Card>
 
         <Card data-testid="stat-weekly-average">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Среднее</CardTitle>
-            <Calendar className="h-4 w-4 text-muted-foreground" />
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-1 sm:pb-2">
+            <CardTitle className="text-xs sm:text-sm font-medium">Среднее</CardTitle>
+            <Calendar className="h-3 w-3 sm:h-4 sm:w-4 text-muted-foreground" />
           </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{stats.weeklyAverage}</div>
-            <p className="text-xs text-muted-foreground">дней в неделю</p>
+          <CardContent className="pt-1">
+            <div className="text-xl sm:text-2xl font-bold">{stats.weeklyAverage}</div>
+            <p className="text-[10px] sm:text-xs text-muted-foreground">дней в неделю</p>
           </CardContent>
         </Card>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <span className="text-2xl">{habit.emoji}</span>
+          <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+            <span className="text-xl sm:text-2xl">{habit.emoji}</span>
             Последние 30 дней
           </CardTitle>
         </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-7 gap-2" data-testid="calendar-grid-30days">
+        <CardContent className="p-3 sm:p-6">
+          <div className="grid grid-cols-7 gap-1 sm:gap-2" data-testid="calendar-grid-30days">
             {stats.last30Days.map((day, index) => {
               const date = parseISO(day.date);
               const dayAbbr = getDayAbbreviation(date);
@@ -127,18 +127,18 @@ export function HabitStats({ habit, completions, onUpdateNote }: HabitStatsProps
                 <button
                   key={day.date}
                   onClick={() => handleDayClick(day)}
-                  className="flex flex-col items-center gap-1 p-2 rounded-lg hover-elevate transition-all"
+                  className="flex flex-col items-center gap-0.5 sm:gap-1 p-1 sm:p-2 rounded-md sm:rounded-lg hover-elevate transition-all"
                   style={{
                     backgroundColor: day.completed ? categoryColor : 'transparent',
                     opacity: getDayOpacity(day.completed),
                   }}
                   data-testid={`calendar-day-${day.date}`}
                 >
-                  <span className="text-xs text-muted-foreground">{dayAbbr}</span>
-                  <span className="text-sm font-medium">{format(date, 'd')}</span>
+                  <span className="text-[9px] sm:text-xs text-muted-foreground">{dayAbbr}</span>
+                  <span className="text-xs sm:text-sm font-medium">{format(date, 'd')}</span>
                   {day.note && (
                     <div 
-                      className="w-1 h-1 rounded-full mt-1"
+                      className="w-0.5 h-0.5 sm:w-1 sm:h-1 rounded-full"
                       style={{ backgroundColor: categoryColor }}
                       data-testid={`note-indicator-${day.date}`}
                     />

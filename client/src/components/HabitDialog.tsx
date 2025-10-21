@@ -81,16 +81,16 @@ export function HabitDialog({ open, onClose, onSubmit, habit }: HabitDialogProps
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto" data-testid="dialog-habit-form" aria-describedby="habit-form-description">
+      <DialogContent className="max-w-[95vw] sm:max-w-2xl max-h-[85vh] sm:max-h-[90vh] overflow-y-auto p-4 sm:p-6" data-testid="dialog-habit-form" aria-describedby="habit-form-description">
         <DialogHeader>
-          <DialogTitle>{habit ? 'Редактировать привычку' : 'Новая привычка'}</DialogTitle>
+          <DialogTitle className="text-lg sm:text-xl">{habit ? 'Редактировать привычку' : 'Новая привычка'}</DialogTitle>
         </DialogHeader>
         <p id="habit-form-description" className="sr-only">
           {habit ? 'Форма редактирования привычки' : 'Форма создания новой привычки'}
         </p>
 
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-6">
+          <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4 sm:space-y-6">
             <FormField
               control={form.control}
               name="title"
