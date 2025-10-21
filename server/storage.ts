@@ -21,6 +21,8 @@ export interface IStorage {
   getCompletionsByHabitId(habitId: string): Promise<HabitCompletion[]>;
   createCompletion(completion: InsertHabitCompletion): Promise<HabitCompletion>;
   deleteCompletionsByHabitId(habitId: string): Promise<boolean>;
+  getCompletionById(id: string): Promise<HabitCompletion | undefined>;
+  updateCompletionNote(id: string, note: string): Promise<HabitCompletion | undefined>;
 }
 
 export class MemStorage implements IStorage {
@@ -56,6 +58,7 @@ export class MemStorage implements IStorage {
           weekProgress,
           todayCompleted: !!todayCompletion,
           todayValue: todayCompletion?.value,
+          completions,
         };
       })
     );
@@ -72,6 +75,14 @@ export class MemStorage implements IStorage {
     const habit: Habit = {
       id,
       ...insertHabit,
+      description: insertHabit.description || null,
+      weekDays: insertHabit.weekDays || null,
+      goalValue: insertHabit.goalValue || null,
+      reminderTime: insertHabit.reminderTime || null,
+      reminderEnabled: insertHabit.reminderEnabled || false,
+      reminderDays: insertHabit.reminderDays || null,
+      snoozedUntil: null,
+      archived: false,
       createdAt: new Date(),
     };
     this.habits.set(id, habit);
@@ -148,6 +159,22 @@ export class MemStorage implements IStorage {
 
     completionsToDelete.forEach((id) => this.completions.delete(id));
     return true;
+  }
+
+  async getCompletionById(id: string): Promise<HabitCompletion | undefined> {
+    return this.completions.get(id);
+  }
+
+  async updateCompletionNote(id: string, note: string): Promise<HabitCompletion | undefined> {
+    const completion = this.completions.get(id);
+    if (!completion) return undefined;
+
+    const updated: HabitCompletion = {
+      ...completion,
+      note: note || '',
+    };
+    this.completions.set(id, updated);
+    return updated;
   }
 }
 

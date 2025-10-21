@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertHabitSchema, insertHabitCompletionSchema } from "@shared/schema";
+import { insertHabitSchema, insertHabitCompletionSchema, updateHabitCompletionNoteSchema } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Get all habits with progress
@@ -101,7 +101,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const completionData = insertHabitCompletionSchema.parse({
         habitId: req.params.id,
         date: req.body.date,
-        value: req.body.value,
+        value: req.body.value || 0,
+        note: req.body.note || '',
       });
 
       const completion = await storage.createCompletion(completionData);
@@ -128,6 +129,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error restarting habit:', error);
       res.status(500).json({ error: 'Failed to restart habit' });
+    }
+  });
+
+  // Update completion note
+  app.patch('/api/completions/:id/note', async (req, res) => {
+    try {
+      const validatedData = updateHabitCompletionNoteSchema.parse(req.body);
+      const completion = await storage.updateCompletionNote(req.params.id, validatedData.note);
+      if (!completion) {
+        return res.status(404).json({ error: 'Completion not found' });
+      }
+      res.json(completion);
+    } catch (error: any) {
+      console.error('Error updating completion note:', error);
+      if (error.name === 'ZodError') {
+        return res.status(400).json({ error: 'Invalid note data', details: error.errors });
+      }
+      res.status(500).json({ error: 'Failed to update note' });
     }
   });
 
