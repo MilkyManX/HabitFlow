@@ -42,3 +42,14 @@ export function getRandomEmoji(): string {
   const allEmojis = emojiCategories.flatMap(cat => cat.emojis);
   return allEmojis[Math.floor(Math.random() * allEmojis.length)];
 }
+
+export const CATEGORY_COLORS: Record<string, string> = {
+  health: '#22c55e',
+  work: '#3b82f6',
+  personal: '#a855f7',
+  fitness: '#f97316',
+  mindfulness: '#6366f1',
+  social: '#ec4899',
+  finance: '#14b8a6',
+  creativity: '#f59e0b',
+};
