@@ -108,10 +108,10 @@ export default function Calendar() {
               <div className="flex gap-1 sm:gap-2">
                 <Button
                   variant="outline"
-                  size="sm"
+                  size="icon"
                   onClick={() => setCurrentMonth(subMonths(currentMonth, 1))}
                   data-testid="button-prev-month"
-                  className="px-2 sm:px-3"
+                  className="min-w-9 min-h-9"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </Button>
@@ -123,15 +123,16 @@ export default function Calendar() {
                     setSelectedDate(new Date());
                   }}
                   data-testid="button-today"
+                  className="min-h-9"
                 >
                   Сегодня
                 </Button>
                 <Button
                   variant="outline"
-                  size="sm"
+                  size="icon"
                   onClick={() => setCurrentMonth(addMonths(currentMonth, 1))}
                   data-testid="button-next-month"
-                  className="px-2 sm:px-3"
+                  className="min-w-9 min-h-9"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </Button>
