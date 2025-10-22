@@ -1,4 +1,4 @@
-import { Home, BarChart3, Calendar } from 'lucide-react';
+import { Home, BarChart3, Trophy, Users, User } from 'lucide-react';
 import { useLocation } from 'wouter';
 
 export function BottomNav() {
@@ -7,7 +7,9 @@ export function BottomNav() {
   const navItems = [
     { path: '/', icon: Home, label: 'Главная', testId: 'nav-home' },
     { path: '/stats', icon: BarChart3, label: 'Статистика', testId: 'nav-stats' },
-    { path: '/calendar', icon: Calendar, label: 'Календарь', testId: 'nav-calendar' },
+    { path: '/challenges', icon: Trophy, label: 'Вызовы', testId: 'nav-challenges' },
+    { path: '/leaderboard', icon: Users, label: 'Рейтинг', testId: 'nav-leaderboard' },
+    { path: '/profile', icon: User, label: 'Профиль', testId: 'nav-profile' },
   ];
 
   return (

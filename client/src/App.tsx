@@ -8,7 +8,9 @@ import { BottomNav } from "@/components/BottomNav";
 import { useAuth } from "@/hooks/useAuth";
 import Home from "@/pages/Home";
 import Stats from "@/pages/Stats";
-import Calendar from "@/pages/Calendar";
+import Challenges from "@/pages/Challenges";
+import Leaderboard from "@/pages/Leaderboard";
+import Profile from "@/pages/Profile";
 import Landing from "@/pages/Landing";
 import NotFound from "@/pages/not-found";
 
@@ -17,7 +19,9 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/stats" component={Stats} />
-      <Route path="/calendar" component={Calendar} />
+      <Route path="/challenges" component={Challenges} />
+      <Route path="/leaderboard" component={Leaderboard} />
+      <Route path="/profile" component={Profile} />
       <Route component={NotFound} />
     </Switch>
   );
