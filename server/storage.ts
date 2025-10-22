@@ -83,8 +83,9 @@ export interface IStorage {
   
   // Notifications
   getUserNotifications(userId: string): Promise<Notification[]>;
+  getNotificationById(id: string): Promise<Notification | undefined>;
   createNotification(userId: string, notification: InsertNotification): Promise<Notification>;
-  markNotificationAsRead(id: string): Promise<void>;
+  markNotificationAsRead(id: string): Promise<boolean>;
   
   // Leaderboard
   getLeaderboard(limit?: number): Promise<LeaderboardEntry[]>;
@@ -517,6 +518,14 @@ export class DatabaseStorage implements IStorage {
       .orderBy(desc(notifications.createdAt));
   }
 
+  async getNotificationById(id: string): Promise<Notification | undefined> {
+    const [notification] = await db
+      .select()
+      .from(notifications)
+      .where(eq(notifications.id, id));
+    return notification;
+  }
+
   async createNotification(userId: string, insertNotification: InsertNotification): Promise<Notification> {
     const [notification] = await db
       .insert(notifications)
@@ -525,11 +534,13 @@ export class DatabaseStorage implements IStorage {
     return notification;
   }
 
-  async markNotificationAsRead(id: string): Promise<void> {
-    await db
+  async markNotificationAsRead(id: string): Promise<boolean> {
+    const result = await db
       .update(notifications)
       .set({ read: true })
       .where(eq(notifications.id, id));
+    
+    return result.rowCount !== null && result.rowCount > 0;
   }
 
   // ========== Leaderboard Operations ==========

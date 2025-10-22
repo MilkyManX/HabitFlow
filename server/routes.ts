@@ -43,11 +43,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/habits/:id', isAuthenticated, async (req, res) => {
+  app.get('/api/habits/:id', isAuthenticated, async (req: any, res) => {
     try {
+      const userId = req.user.claims.sub;
       const habit = await storage.getHabitById(req.params.id);
       if (!habit) {
         return res.status(404).json({ error: 'Habit not found' });
+      }
+      // Verify ownership
+      if (habit.userId !== userId) {
+        return res.status(403).json({ error: 'Access denied' });
       }
       res.json(habit);
     } catch (error) {
@@ -71,13 +76,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.put('/api/habits/:id', isAuthenticated, async (req, res) => {
+  app.put('/api/habits/:id', isAuthenticated, async (req: any, res) => {
     try {
-      const validatedData = insertHabitSchema.parse(req.body);
-      const habit = await storage.updateHabit(req.params.id, validatedData);
-      if (!habit) {
+      const userId = req.user.claims.sub;
+      // First check ownership
+      const existing = await storage.getHabitById(req.params.id);
+      if (!existing) {
         return res.status(404).json({ error: 'Habit not found' });
       }
+      if (existing.userId !== userId) {
+        return res.status(403).json({ error: 'Access denied' });
+      }
+      const validatedData = insertHabitSchema.parse(req.body);
+      const habit = await storage.updateHabit(req.params.id, validatedData);
       res.json(habit);
     } catch (error: any) {
       console.error('Error updating habit:', error);
@@ -88,12 +99,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.put('/api/habits/:id/archive', isAuthenticated, async (req, res) => {
+  app.put('/api/habits/:id/archive', isAuthenticated, async (req: any, res) => {
     try {
-      const success = await storage.archiveHabit(req.params.id);
-      if (!success) {
+      const userId = req.user.claims.sub;
+      const existing = await storage.getHabitById(req.params.id);
+      if (!existing) {
         return res.status(404).json({ error: 'Habit not found' });
       }
+      if (existing.userId !== userId) {
+        return res.status(403).json({ error: 'Access denied' });
+      }
+      const success = await storage.archiveHabit(req.params.id);
       res.json({ success: true });
     } catch (error) {
       console.error('Error archiving habit:', error);
@@ -101,12 +117,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete('/api/habits/:id', isAuthenticated, async (req, res) => {
+  app.delete('/api/habits/:id', isAuthenticated, async (req: any, res) => {
     try {
-      const success = await storage.deleteHabit(req.params.id);
-      if (!success) {
+      const userId = req.user.claims.sub;
+      const existing = await storage.getHabitById(req.params.id);
+      if (!existing) {
         return res.status(404).json({ error: 'Habit not found' });
       }
+      if (existing.userId !== userId) {
+        return res.status(403).json({ error: 'Access denied' });
+      }
+      const success = await storage.deleteHabit(req.params.id);
       res.json({ success: true });
     } catch (error) {
       console.error('Error deleting habit:', error);
@@ -122,6 +143,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const habit = await storage.getHabitById(req.params.id);
       if (!habit) {
         return res.status(404).json({ error: 'Habit not found' });
+      }
+      // Verify ownership
+      if (habit.userId !== userId) {
+        return res.status(403).json({ error: 'Access denied' });
       }
 
       const completionData = insertHabitCompletionSchema.parse({
@@ -142,11 +167,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/habits/:id/restart', isAuthenticated, async (req, res) => {
+  app.post('/api/habits/:id/restart', isAuthenticated, async (req: any, res) => {
     try {
+      const userId = req.user.claims.sub;
       const habit = await storage.getHabitById(req.params.id);
       if (!habit) {
         return res.status(404).json({ error: 'Habit not found' });
+      }
+      if (habit.userId !== userId) {
+        return res.status(403).json({ error: 'Access denied' });
       }
 
       await storage.deleteCompletionsByHabitId(req.params.id);
@@ -157,12 +186,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch('/api/completions/:id/note', isAuthenticated, async (req, res) => {
+  app.patch('/api/completions/:id/note', isAuthenticated, async (req: any, res) => {
     try {
+      const userId = req.user.claims.sub;
       const { note } = updateHabitCompletionNoteSchema.parse(req.body);
+      
+      // First check if completion exists
+      const existing = await storage.getCompletionById(req.params.id);
+      if (!existing) {
+        return res.status(404).json({ error: 'Completion not found' });
+      }
+      
+      // Check ownership
+      if (existing.userId !== userId) {
+        return res.status(403).json({ error: 'Access denied' });
+      }
+      
       const completion = await storage.updateCompletionNote(req.params.id, note);
       if (!completion) {
-        return res.status(404).json({ error: 'Completion not found' });
+        return res.status(500).json({ error: 'Failed to update note' });
       }
       res.json(completion);
     } catch (error: any) {
@@ -345,9 +387,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch('/api/notifications/:id/read', isAuthenticated, async (req, res) => {
+  app.patch('/api/notifications/:id/read', isAuthenticated, async (req: any, res) => {
     try {
-      await storage.markNotificationAsRead(req.params.id);
+      const userId = req.user.claims.sub;
+      
+      // First check if notification exists
+      const existing = await storage.getNotificationById(req.params.id);
+      
+      if (!existing) {
+        return res.status(404).json({ error: 'Notification not found' });
+      }
+      
+      // Check ownership
+      if (existing.userId !== userId) {
+        return res.status(403).json({ error: 'Access denied' });
+      }
+      
+      const success = await storage.markNotificationAsRead(req.params.id);
+      if (!success) {
+        return res.status(500).json({ error: 'Failed to mark notification as read' });
+      }
       res.json({ success: true });
     } catch (error) {
       console.error('Error marking notification as read:', error);
