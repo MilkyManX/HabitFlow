@@ -97,9 +97,11 @@
 
 ### Backend
 - **Server**: Express.js
-- **Storage**: In-memory storage (MemStorage)
+- **Database**: PostgreSQL (Neon)
+- **ORM**: Drizzle ORM
+- **Authentication**: Replit Auth (OIDC)
 - **Validation**: Zod schemas
-- **API**: RESTful endpoints
+- **API**: RESTful endpoints with auth middleware
 
 ### Data Model
 ```typescript
@@ -202,6 +204,24 @@ npm run dev
 4. Подтвердите установку
 
 ## Последние изменения
+
+### 2025-10-22 (Gamification и Аутентификация)
+- Миграция на PostgreSQL с Drizzle ORM для постоянного хранения данных
+- Интеграция Replit Auth для безопасной аутентификации пользователей
+- Добавлена система геймификации:
+  - XP и уровни с формулой прогрессии (level = ⌊√(xp/100)⌋ + 1)
+  - 10 XP за каждое выполнение привычки
+  - Визуальный индикатор прогресса уровня в header
+  - Мотивационные цитаты на главной странице
+- Создана страница Challenges с отслеживанием вызовов (21-day, 66-day)
+- Создана страница Leaderboard с рейтингом пользователей по XP
+- Создана страница Profile с:
+  - Редактированием личной информации (имя, фамилия, био)
+  - Настройкой целей (дневная/недельная)
+  - Функцией выхода из системы
+- Обновлена bottom navigation на 5 вкладок (Home, Stats, Challenges, Leaderboard, Profile)
+- Добавлены предустановленные достижения и вызовы через seed функции
+- Реализована защита API с проверкой владельца ресурсов (horizontal privilege escalation prevention)
 
 ### 2025-10-21 (Мобильная оптимизация)
 - Полная адаптация всех компонентов для мобильных устройств (iPhone и Samsung)
