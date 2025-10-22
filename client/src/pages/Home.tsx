@@ -2,13 +2,17 @@ import { useState } from 'react';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { queryClient, apiRequest } from '@/lib/queryClient';
 import { Button } from '@/components/ui/button';
-import { Plus, Moon, Sun } from 'lucide-react';
+import { Card } from '@/components/ui/card';
+import { Progress } from '@/components/ui/progress';
+import { Plus, Moon, Sun, Trophy, Zap } from 'lucide-react';
 import { HabitCard } from '@/components/HabitCard';
 import { HabitDialog } from '@/components/HabitDialog';
 import { HabitDetailsDialog } from '@/components/HabitDetailsDialog';
 import { EmptyState } from '@/components/EmptyState';
 import { useToast } from '@/hooks/use-toast';
+import { useAuth } from '@/hooks/useAuth';
 import { triggerConfetti, playSuccessSound } from '@/lib/confetti';
+import { getXPProgressInLevel, getRandomQuote } from '@/lib/level-utils';
 import type { HabitWithProgress, InsertHabit } from '@shared/schema';
 import { getToday } from '@/lib/date-utils';
 
@@ -22,7 +26,9 @@ export default function Home() {
     }
     return false;
   });
+  const [dailyQuote] = useState(() => getRandomQuote());
   const { toast } = useToast();
+  const { user } = useAuth();
 
   const toggleTheme = () => {
     const newMode = !isDarkMode;
@@ -156,11 +162,13 @@ export default function Home() {
     );
   }
 
+  const xpProgress = user ? getXPProgressInLevel(user.xp) : null;
+
   return (
     <div className="min-h-screen bg-background pb-24">
       <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm border-b">
         <div className="container mx-auto px-4 py-3 sm:py-4">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between mb-3">
             <div>
               <h1 className="text-xl sm:text-2xl font-bold" data-testid="text-app-title">
                 Трекер привычек
@@ -180,10 +188,40 @@ export default function Home() {
               {isDarkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </Button>
           </div>
+
+          {/* XP Progress Bar */}
+          {user && xpProgress && (
+            <div className="space-y-2">
+              <div className="flex items-center justify-between text-xs sm:text-sm">
+                <div className="flex items-center gap-2">
+                  <Trophy className="w-4 h-4 text-primary" />
+                  <span className="font-semibold" data-testid="text-user-level">
+                    Уровень {xpProgress.level}
+                  </span>
+                </div>
+                <div className="flex items-center gap-1 text-muted-foreground">
+                  <Zap className="w-3 h-3" />
+                  <span data-testid="text-user-xp">
+                    {xpProgress.currentLevelXP} / {xpProgress.nextLevelXP} XP
+                  </span>
+                </div>
+              </div>
+              <Progress value={xpProgress.progress} className="h-2" data-testid="progress-xp" />
+            </div>
+          )}
         </div>
       </header>
 
       <main className="container mx-auto px-4 py-6 sm:py-8">
+        {/* Daily Quote */}
+        {activeHabits.length > 0 && (
+          <Card className="p-4 sm:p-6 mb-6 bg-primary/5 border-primary/20" data-testid="card-daily-quote">
+            <p className="text-sm sm:text-base text-center italic text-foreground">
+              "{dailyQuote}"
+            </p>
+          </Card>
+        )}
+
         {activeHabits.length === 0 ? (
           <EmptyState onCreateHabit={() => setIsCreateDialogOpen(true)} />
         ) : (
